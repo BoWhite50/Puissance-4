@@ -2,13 +2,12 @@ package tools
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 )
 
 var grille [6][7]string
 
-// InitialiserGrille remplit la grille de cases vides.
-// On l'appelle une seule fois, au début du jeu.
 func InitialiserGrille() {
 	for i := range grille {
 		for j := range grille[i] {
@@ -25,11 +24,12 @@ func AfficherGrille() {
 }
 
 func ChoisirColonne() int {
-	var colonne int
+	var saisie string
 	for {
 		fmt.Print("Choisissez une colonne (1-7) : ")
-		fmt.Scan(&colonne)
-		if colonne >= 1 && colonne <= 7 {
+		fmt.Scan(&saisie)
+		colonne, err := strconv.Atoi(saisie) 
+		if err == nil && colonne >= 1 && colonne <= 7 {
 			return colonne - 1
 		}
 		fmt.Println("Colonne invalide, recommence.")
@@ -43,4 +43,26 @@ func grilleVide(colonne int) bool {
 		}
 	}
 	return false
+}
+func PlacerPion(colonne int, pion string) bool {
+	if !grilleVide(colonne) {
+		return false
+	}
+	for i := len(grille) - 1; i >= 0; i-- {
+		if grille[i][colonne] == " " {
+			grille[i][colonne] = pion
+			return true
+		}
+	}
+	return false
+}
+
+
+func GrillePleine() bool {
+	for j := 0; j < 7; j++ {
+		if grilleVide(j) {
+			return false
+		}
+	}
+	return true
 }
